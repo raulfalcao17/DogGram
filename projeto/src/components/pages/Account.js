@@ -5,6 +5,7 @@ import fotoDoUsuario from '../do-utilizador.png';
 import fotoAdd from '../add.png'
 import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
+import PostaFoto from './PostaFoto'
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
     useEffect(()=>{
@@ -27,7 +28,7 @@ function Account(){
                 <h1 className="font-titulo text-4xl font-bold">Minha Conta</h1>
                 <ul className="flex flex-row gap-4">
                     <li>
-                        <Icone fotoIcone={fotoAdd}/>
+                        <Icone fotoIcone={fotoAdd} paraOndeIr="/PostaFoto"/>
                         
                     </li>
                     <li>

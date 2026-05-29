@@ -4,6 +4,7 @@ import Inicio from './components/pages/Inicio';
 import Account from './components/pages/Account';
 import Login from './components/pages/Login';
 import Cadastro from './components/pages/Cadastro'
+import PostaFoto from './components/pages/PostaFoto';
 
 
 
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
   {
     path :"/Cadastro",
     element: <Cadastro/>
+  },
+  {
+    path :"/PostaFoto",
+    element: <PostaFoto/>
   }
 ]);
 

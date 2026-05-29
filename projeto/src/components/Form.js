@@ -34,7 +34,7 @@ function Form({tituloForm,botaoForm}) {
               className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
               type="text"
               autoComplete="off"
-              onChange={(e) => setEmail(e.target.value)} // Nota extra aqui embaixo!
+              onChange={(e) => setEmail(e.target.value)}  // Nota extra aqui embaixo!
               />
               </>
               )}
