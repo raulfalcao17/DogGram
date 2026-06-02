@@ -5,19 +5,22 @@ import fotoAdd from '../add.png'
 import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
 function PostaFoto(){
-    const [nomeUsuario,setNomeUsuario]=useState("")
+        const [nome,setNome] = useState()
+        const [peso,setPeso]=useState()
+        const [idade,setIdade]=useState()
+        const [link,setLink] = useState("")
+        const [nomeUsuario,setNomeUsuario]=useState("")
         useEffect(()=>{
             const nomeTela = localStorage.getItem("nome")
             if(nomeTela){
                 setNomeUsuario(nomeTela)
             }
         },[]) 
-        function postarFoto(){
+        function postarFoto(e){
+            e.preventDefault()
             console.log("postada")
+            localStorage.setItem("linkFoto",link)
         }
-        const [nome,setNome] = useState()
-        const [peso,setPeso]=useState()
-        const [idade,setIdade]=useState()
     return (
         <div>
             <header className='my-4 flex justify-around'>
@@ -31,7 +34,7 @@ function PostaFoto(){
                 <section className="flex flex-row justify-around mt-4 h-auto">
                     <div className="flex flex-col">
                         <h1 className="font-titulo text-5xl font-bold mb-16">Poste Sua Foto</h1>
-                        <form onSubmit={postarFoto} className="flex flex-col">
+                        <form onSubmit={postarFoto} className="flex flex-col gap-2">
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="text" 
@@ -41,11 +44,23 @@ function PostaFoto(){
                         type="number" 
                         onChange={(e) => setPeso(e.target.value)}></input>
                         <label>Idade</label>
-                        <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
+                        <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md mb-2" 
                         type="number" 
                         onChange={(e) => setIdade(e.target.value)}></input>
+                        <input type="file" onChange={(e) => {
+                            const arquivo = e.target.files[0]
+                            if (arquivo){
+                                const urlDaImagem = URL.createObjectURL(arquivo);
+                                setLink(urlDaImagem);
+                            } 
+                        }}></input>
+                        <button className="bg-yellow-300 font-bold 
+                        text-yellow-700 hover:text-black border-2 
+                        border-yellow-500 hover:border-black w-24 mt-4 p-3 rounded-md text-center mb-4"
+                        onClick={postarFoto}>Postar</button> 
                         </form>
                     </div>
+                    
                     <ul className="flex flex-row gap-4">
                         <li>
                             <Icone fotoIcone={fotoAdd} paraOndeIr="/PostaFoto"/>

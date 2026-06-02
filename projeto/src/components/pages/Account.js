@@ -6,13 +6,15 @@ import fotoAdd from '../add.png'
 import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
 import PostaFoto from './PostaFoto'
+import GridFotos from '../GridFotos'
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
+    const [listaFotos,setListaFotos]=useState([])
     useEffect(()=>{
         const nomeTela = localStorage.getItem("nome")
         if(nomeTela){
             setNomeUsuario(nomeTela)
-        }
+}
     },[])
     return(
         <div>
@@ -35,8 +37,8 @@ function Account(){
                         <Icone fotoIcone={fotoSeta} paraOndeIr="/Login"/>
                     </li>
                 </ul>
-
             </section>   
+            <GridFotos/>
             </div>
     )
 }
