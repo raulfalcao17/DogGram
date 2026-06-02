@@ -21,7 +21,7 @@ function Account(){
             <header className='my-4 flex justify-around'>
             <Logo />
             <div className="flex flex-row items-center gap-2">
-                <p >{nomeUsuario}</p>
+                <p className="text-black">{nomeUsuario}</p>
                 <Icone fotoIcone={fotoDoUsuario} alt="perfil"/>
             </div>
             </header>

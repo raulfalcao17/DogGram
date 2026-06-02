@@ -4,6 +4,9 @@ import fotoDoUsuario from '../do-utilizador.png';
 import fotoAdd from '../add.png'
 import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
+import Account from './Account'
+import { Link } from 'react-router-dom'
+
 function PostaFoto(){
         const [nome,setNome] = useState()
         const [peso,setPeso]=useState()
@@ -15,19 +18,26 @@ function PostaFoto(){
             if(nomeTela){
                 setNomeUsuario(nomeTela)
             }
-        },[]) 
+        },[])  
         function postarFoto(e){
             e.preventDefault()
-            console.log("postada")
-            localStorage.setItem("linkFoto",link)
-        }
+            if(!link){
+                alert("Adicione fotos para continuar")
+                return 
+            }
+            const minhasFotos = JSON.parse(localStorage.getItem("listaFotos")) || []
+        
+            minhasFotos.push(link)
+            localStorage.setItem("listaFotos",JSON.stringify(minhasFotos))
+            window.alert("Foto adicionada ao seu perfil");
+            }
     return (
         <div>
             <header className='my-4 flex justify-around'>
             <Logo />
             <div className="flex flex-row items-center gap-2">
                 <p >{nomeUsuario}</p>
-                <Icone fotoIcone={fotoDoUsuario} alt="perfil"/>
+                <Icone fotoIcone={fotoDoUsuario} paraOndeIr="/Account" alt="perfil"/>
             </div>
             </header>
             <div className="border-2 border-gray-200 h-0.5"></div> 
@@ -54,10 +64,10 @@ function PostaFoto(){
                                 setLink(urlDaImagem);
                             } 
                         }}></input>
-                        <button className="bg-yellow-300 font-bold 
+                        <Link to="/Account" className="bg-yellow-300 font-bold 
                         text-yellow-700 hover:text-black border-2 
                         border-yellow-500 hover:border-black w-24 mt-4 p-3 rounded-md text-center mb-4"
-                        onClick={postarFoto}>Postar</button> 
+                        onClick={postarFoto}>Postar</Link> 
                         </form>
                     </div>
                     
