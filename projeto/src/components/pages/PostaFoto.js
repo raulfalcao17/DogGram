@@ -23,14 +23,16 @@ function PostaFoto(){
             e.preventDefault()
             if(!link){
                 alert("Adicione fotos para continuar")
-                return 
-            }
-            const minhasFotos = JSON.parse(localStorage.getItem("listaFotos")) || []
+                 
+            } else{
+                const minhasFotos = JSON.parse(localStorage.getItem("listaFotos")) || []
         
-            minhasFotos.push(link)
-            localStorage.setItem("listaFotos",JSON.stringify(minhasFotos))
-            window.alert("Foto adicionada ao seu perfil");
+                minhasFotos.unshift(link) //Método que adiciona no inicio e permite que as fotos sejam adicionadas a esquerda e no topo
+                localStorage.setItem("listaFotos",JSON.stringify(minhasFotos))
+                window.alert("Foto adicionada ao seu perfil");
+                
             }
+        }
     return (
         <div>
             <header className='my-4 flex justify-around'>
@@ -64,10 +66,10 @@ function PostaFoto(){
                                 setLink(urlDaImagem);
                             } 
                         }}></input>
-                        <Link to="/Account" className="bg-yellow-300 font-bold 
+                        <button className="bg-yellow-300 font-bold 
                         text-yellow-700 hover:text-black border-2 
                         border-yellow-500 hover:border-black w-24 mt-4 p-3 rounded-md text-center mb-4"
-                        onClick={postarFoto}>Postar</Link> 
+                        onClick={postarFoto}>Postar</button> 
                         </form>
                     </div>
                     

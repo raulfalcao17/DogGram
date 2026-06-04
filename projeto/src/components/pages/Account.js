@@ -9,11 +9,10 @@ import PostaFoto from './PostaFoto'
 import GridFotos from '../GridFotos'
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
-    const [listaFotos,setListaFotos]=useState([])
     useEffect(()=>{
         const nomeTela = localStorage.getItem("nome")
         if(nomeTela){
-            setNomeUsuario(nomeTela)
+            setNomeUsuario(nomeTela) 
 }
     },[])
     return(
@@ -39,7 +38,8 @@ function Account(){
                 </ul>
             </section>   
             <GridFotos/>
-            </div>
+
+            </div> 
     )
 }
 export default Account

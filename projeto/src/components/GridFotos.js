@@ -1,4 +1,5 @@
 import { useState,useEffect} from 'react'
+import Footer from './Footer' 
 function GridFotos(){
     const [listaDeFotos, setListaDeFotos] = useState([]);
     useEffect(()=>{
@@ -7,17 +8,20 @@ function GridFotos(){
     },[])
     
     return(
-             <div className="grid grid-cols-3 gap-2 w-3/4 mx-auto mt-4">
+             <div className="flex flex-row flex-wrap gap-2 w-1/2 mx-auto my-4">
             {/* A ideia é: cada vez que uma foto for selecionada,ela será renderizada no grid */}
             {(!listaDeFotos || listaDeFotos.length === 0) ? (
-            <p className="col-span-3 text-center text-gray-500">
+            <p className="mx-auto text-center text-gray-500 w-full">
              Nenhuma foto postada ainda. Seja o primeiro! 
                 </p>
                 ) : (
-                    listaDeFotos.map((urlFoto, index) => (
-                    <img key={index} src={urlFoto} alt="dog" className="w-full h-40 object-cover rounded-md" />
-                    ))
-                )}
+                    listaDeFotos.map((urlFoto, index) => {
+                        return (
+                            <img key={index} src={urlFoto} alt="dog" className="h-48 w-52 object-cover rounded-md"/>
+                             );
+                         })
+                )} 
+                 
             </div>
     )
     
