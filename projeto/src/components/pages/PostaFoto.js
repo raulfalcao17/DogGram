@@ -30,6 +30,7 @@ function PostaFoto(){
                 minhasFotos.unshift(link) //Método que adiciona no inicio e permite que as fotos sejam adicionadas a esquerda e no topo
                 localStorage.setItem("listaFotos",JSON.stringify(minhasFotos))
                 window.alert("Foto adicionada ao seu perfil");
+                setLink("") // Esvazia o link para que a imagem suma 
                 
             }
         }
@@ -43,10 +44,10 @@ function PostaFoto(){
             </div>
             </header>
             <div className="border-2 border-gray-200 h-0.5"></div> 
-                <section className="flex flex-row justify-around mt-4 h-auto">
-                    <div className="flex flex-col">
+                <section className="flex flex-row mt-4 h-auto">
+                    <div className="flex flex-col w-1/2 flex items-center">
                         <h1 className="font-titulo text-5xl font-bold mb-16">Poste Sua Foto</h1>
-                        <form onSubmit={postarFoto} className="flex flex-col gap-2">
+                        <form onSubmit={postarFoto} className="block flex flex-col gap-2">
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="text" 
@@ -64,6 +65,7 @@ function PostaFoto(){
                             if (arquivo){
                                 const urlDaImagem = URL.createObjectURL(arquivo);
                                 setLink(urlDaImagem);
+                                localStorage.setItem("fotoAtual",link) 
                             } 
                         }}></input>
                         <button className="bg-yellow-300 font-bold 
@@ -72,8 +74,8 @@ function PostaFoto(){
                         onClick={postarFoto}>Postar</button> 
                         </form>
                     </div>
-                    
-                    <ul className="flex flex-row gap-4">
+                    <div className="flex flex-col items-end gap-8 w-1/2 pr-16">
+                    <ul className="flex flex-row gap-4 mx-auto">
                         <li>
                             <Icone fotoIcone={fotoAdd} paraOndeIr="/PostaFoto"/>
                         </li>
@@ -81,6 +83,13 @@ function PostaFoto(){
                             <Icone fotoIcone={fotoSeta} paraOndeIr="/Login"/>
                         </li>
                     </ul>
+                    <div className="w-full h-3/4 flex items-center">
+                        { link.length!==0 &&(
+                        <img src={link} alt="fotoAtual" class="w-1/2 h-full rounded-md"/>
+                        )}
+                    </div> 
+                
+                    </div>
                 </section> 
     
         </div>

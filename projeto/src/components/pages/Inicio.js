@@ -9,6 +9,7 @@ function Inicio(){
             <header className='my-4 flex justify-around'>
                 <Logo/>
                 <div className="flex flex-row items-center gap-2">
+                <p>Faça seu login</p>
                 <Icone fotoIcone={fotoDoUsuario} alt="perfil" paraOndeIr="/Login"/>
                 </div>
             </header>
