@@ -9,20 +9,14 @@ import PostaFoto from './PostaFoto'
 import GridFotos from '../GridFotos'
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
-    const [opacidadeFundo,setOpacidadeFundo]=useState()
     useEffect(()=>{
         const nomeTela = localStorage.getItem("nome")
         if(nomeTela){
             setNomeUsuario(nomeTela) 
         }
-    },[])
-    useEffect(()=>{ 
-        const opacidade = localStorage.getItem("fundoOpaco");
-        setOpacidadeFundo(opacidade); 
     },[]) 
-
     return(
-        <div className={`h-screen ${opacidadeFundo ? `bg-black/75`: `bg-white` }` } >
+        <div>
             <header className='my-4 flex justify-around '>
             <Logo />
             <div className="flex flex-row items-center gap-2">
