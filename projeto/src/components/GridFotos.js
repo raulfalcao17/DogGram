@@ -1,22 +1,13 @@
 import { useState,useEffect} from 'react'
 import Footer from './Footer' 
-function GridFotos(){
-    const [listaDeFotos, setListaDeFotos] = useState([]); // Variável que iremos manipular nesa página
-    // primeira tentative: const [clicada,setClicada] = useState(false); (booleano que diz se a foto está ampliada ou não)
-    const [fotoClicadaIndex, setFotoClicadaIndex] = useState(null) // Segunda tentativa de implementar a ampliação de foto 
-    const [fundoOpaco,setFundoOpaco] = useState(false); 
-    const [fotoAtual,setFotoAtual] = useState(""); // Variável que diz pro programa a foto que está sendo vista (ampliada)
-    useEffect(()=>{
-        const fotosAdicionadas = JSON.parse(localStorage.getItem("listaFotos"))
-        setListaDeFotos(fotosAdicionadas)
-    },[])
+function GridFotos({fotos}){
+    //Adaptamos GridFotos para ficar "exportável" 
+    const [fotoClicadaIndex, setFotoClicadaIndex] = useState(null)  
+    const [fotoAtual,setFotoAtual] = useState(""); 
     function verFoto(index,urlFoto){
         const jaEstaAberta = (fotoClicadaIndex === index); 
         const novoIndex = jaEstaAberta ? null : index; 
-        // Verifica se já está aberta. Se estiver, novo index recebe 'null'. Caso contrário, novo index recebe 'index' passado como parâmetro
         setFotoClicadaIndex(novoIndex);
-        setFundoOpaco(!jaEstaAberta);
-        localStorage.setItem("fundoOpaco", !jaEstaAberta); // variavel que irá fazer a comunicação entre 'Account' e 'GridFotos'
         if (jaEstaAberta) {
             setFotoAtual("");
         } else {
@@ -28,23 +19,23 @@ function GridFotos(){
             {/* 1. GRID DE FOTOS */}
             {/* A ideia é: cada vez que uma foto for selecionada,ela será renderizada no grid */}
             <div className="flex flex-row flex-wrap gap-2 w-1/2 mx-auto my-4">
-            {(!listaDeFotos || listaDeFotos.length === 0) ? (
+            {(!fotos || fotos.length === 0) ? (
             <p className="mx-auto text-center text-gray-500 w-full">
              Nenhuma foto postada ainda. Seja o primeiro! 
                 </p>
                 ) : (
-                    listaDeFotos.map((urlFoto, index) => {
-                        const estaExpandida = (fotoClicadaIndex === index);
+                    fotos.map((foto, index) => {
                         return (
+                            <>
                             <img 
-                            key={index} 
-                            src={urlFoto} 
-                            alt="dog" 
-                            // O ternário agora olha para o boolean individual "estaExpandida"
+                            key={index}
+                            src={foto.src} 
+                            alt={foto.title} 
                             className="h-48 w-52 rounded-md object-cover cursor-pointer hover:opacity-90 transition-all" 
                             // Passamos o index e a url para a função de clique
-                            onClick={() => verFoto(index, urlFoto)}
+                            onClick={() => verFoto(index, foto.src)}
                              />
+                             </>
                         );
                     })
                 )}
@@ -53,13 +44,13 @@ function GridFotos(){
             { fotoClicadaIndex !==null &&(
                 <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" 
                 onClick={() => verFoto(fotoClicadaIndex, "")}>
-                    <div className="max-w-4xl max-h-[90vh] rounded-lg"
+                    <div className="relative w-1/2 h-[90vh] rounded-lg"
                         onClick={(e) => e.stopPropagation()}>
                     <img 
                         src={fotoAtual} 
                         alt="Dog expandido" 
-                        className="w-full h-auto max-h-[85vh] rounded-md"/>
-                    <button className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors font-bold cursor-pointer"
+                        className="w-full h-auto h-[85vh] rounded-md"/>
+                    <button className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold"
                             onClick={() => verFoto(fotoClicadaIndex, "")}>✕</button> 
                     </div>
             </div>        

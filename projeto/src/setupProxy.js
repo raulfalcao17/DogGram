@@ -1,10 +1,10 @@
 const { createProxyMiddleware } = require('http-proxy-middleware');
 
-module.exports = function(app) {
+module.exports = function (app) {
   app.use(
-    '/json',
+    '/api', // Intercepta tudo que começa com /api
     createProxyMiddleware({
-      target: 'https://dogsapi.origamid.dev',
+      target: 'https://origamid.dev',
       changeOrigin: true,
     })
   );

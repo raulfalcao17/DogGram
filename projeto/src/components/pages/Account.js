@@ -7,14 +7,26 @@ import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
 import PostaFoto from './PostaFoto'
 import GridFotos from '../GridFotos'
+import Login from "./Inicio"
+import fotoFeed from "../feed.png"
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
+    const [minhasFotos,setMinhasFotos]=useState([])
     useEffect(()=>{
         const nomeTela = localStorage.getItem("nome")
         if(nomeTela){
             setNomeUsuario(nomeTela) 
         }
     },[]) 
+    useEffect(() => {
+        const fotosDoUsuarioRaw = JSON.parse(localStorage.getItem("listaFotos")) || [];
+        const fotosDoUsuarioFormatadas = fotosDoUsuarioRaw.map((url, index) => ({
+          id: `user-${index}`,
+          title: `Minha Foto ${index + 1}`,
+          src: url
+        }));
+        setMinhasFotos(fotosDoUsuarioFormatadas); // usamos 'rest' para facilitar a passagem dos parâmetros
+      }, []);
     return(
         <div>
             <header className='my-4 flex justify-around '>
@@ -35,9 +47,12 @@ function Account(){
                     <li>
                         <Icone fotoIcone={fotoSeta} paraOndeIr="/Login"/>
                     </li>
+                     <li>
+                        <Icone fotoIcone={fotoFeed} paraOndeIr="/"/>
+                    </li>
                 </ul>
             </section>   
-            <GridFotos/>
+            <GridFotos fotos={minhasFotos}/>
 
             </div> 
     )
