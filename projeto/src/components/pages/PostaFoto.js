@@ -29,7 +29,7 @@ function PostaFoto(){
             } else {
                 const minhasFotos = JSON.parse(localStorage.getItem("listaFotos")) || []
                 
-                // Agora vamos salvar no nosso Local Storage os objetos fotos de dog
+                // Salvaremos no nosso Local Storage os os objetos que representam as fotos
                 const novoDog = {
                     id: Date.now(), 
                     title: `Dog do ${nomeUsuario || 'Usuário'}`, 

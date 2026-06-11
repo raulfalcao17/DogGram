@@ -1,6 +1,6 @@
 import TituloPagina from "./TituloPagina"
 import { useState,useEffect} from 'react'
-function Comments({foto}){
+function Comments({ foto, onAdicionarComentario }){
     const periontime = ["Vini Capelli","Hori","Gui Hodgson","Calado","Gustavo","Raul"]
     const tamanho = periontime.length
     const comentarios = foto.coments
@@ -16,13 +16,11 @@ function Comments({foto}){
                 setNomeUsuario(nomeTela) 
             }
         },[]) 
-    function adicionarComentario(e){
+        function adicionarComentario(e){
         e.preventDefault()
-        const comentariosUsuario = meusComentarios
-        comentariosUsuario.push(novoComent)
-        setMeusComentarios(comentariosUsuario)
+        onAdicionarComentario(foto.id, novoComent.trim())
         setNovoComent("")
-        }
+    }
     return(
         <div className="bg-white w-full">
             <section className="flex flex-col items-start ml-4">

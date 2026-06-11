@@ -11,6 +11,19 @@ function GridFotos({fotos}){
     function fecharModal() {
         setFotoSelecionada(null);
     }
+    function adicionarComentario(idFoto, novoComentario) {
+        const listaCompleta = JSON.parse(localStorage.getItem("listaFotos")) || [];
+        const listaAtualizada = listaCompleta.map(foto => {
+            if (foto.id === idFoto) {
+                return {
+                    ...foto,
+                    coments: [...(foto.coments || []), novoComentario] // Mantém os antigos e adiciona o novo
+                };
+            }
+            return foto;
+        });
+        localStorage.setItem("listaFotos", JSON.stringify(listaAtualizada));
+    }
     return(
              <div>
             {/* 1. GRID DE FOTOS */}
@@ -47,7 +60,8 @@ function GridFotos({fotos}){
                         src={fotoSelecionada.src} 
                         alt={fotoSelecionada.title} 
                         className="w-4/6 h-auto h-[85vh] rounded-md"/>
-                    <Comments foto={fotoSelecionada}/>
+                    <Comments foto={fotoSelecionada} 
+                    onAdicionarComentario={adicionarComentario}/>
                     
                     <button className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold"
                             onClick={fecharModal}>✕</button> 
