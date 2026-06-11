@@ -2,18 +2,14 @@ import { useState,useEffect} from 'react'
 import Footer from './Footer' 
 import Comments from "./Comments"
 function GridFotos({fotos}){
-    //Adaptamos GridFotos para ficar "exportável" 
-    const [fotoClicadaIndex, setFotoClicadaIndex] = useState(null)  
-    const [fotoAtual,setFotoAtual] = useState(""); 
-    function verFoto(index,urlFoto){
-        const jaEstaAberta = (fotoClicadaIndex === index); 
-        const novoIndex = jaEstaAberta ? null : index; 
-        setFotoClicadaIndex(novoIndex);
-        if (jaEstaAberta) {
-            setFotoAtual("");
-        } else {
-            setFotoAtual(urlFoto);
-        }
+    //Com a mudança na forma como as fotos que o usuario coloca são adicionadas,
+    // alteramos a forma como visualizamos as fotos adicionadas
+    const [fotoSelecionada, setFotoSelecionada] = useState(null);
+    function abrirFoto(foto) {
+        setFotoSelecionada(foto);
+    }
+    function fecharModal() {
+        setFotoSelecionada(null);
     }
     return(
              <div>
@@ -27,35 +23,34 @@ function GridFotos({fotos}){
                 ) : (
                     fotos.map((foto, index) => {
                         return (
-                            <>
+                            
                             <img 
-                            key={index}
+                            key={foto.id || index}
                             src={foto.src} 
                             alt={foto.title} 
                             className="h-48 w-52 rounded-md object-cover cursor-pointer 
                             hover:opacity-90" 
                             // Passamos o index e a url para a função de clique
-                            onClick={() => verFoto(index, foto.src)}
+                            onClick={() => abrirFoto(foto)}
                              />
-                             </>
                         );
                     })
                 )}
                 {/* 1.MODAL PARA FOTO AMPLIADA */}
             </div>
-            { fotoClicadaIndex !==null &&(
+            { fotoSelecionada !==null &&(
                 <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" 
-                onClick={() => verFoto(fotoClicadaIndex, "")}>
+                onClick={fecharModal}>
                     <div className=" flex flex-row relative w-3/4 h-[90vh] rounded-lg"
                         onClick={(e) => e.stopPropagation()}>
                     <img 
-                        src={fotoAtual} 
-                        alt="Dog expandido" 
+                        src={fotoSelecionada.src} 
+                        alt={fotoSelecionada.title} 
                         className="w-4/6 h-auto h-[85vh] rounded-md"/>
-                    <Comments foto={fotos[fotoClicadaIndex]}/>
+                    <Comments foto={fotoSelecionada}/>
                     
                     <button className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold"
-                            onClick={() => verFoto(fotoClicadaIndex, "")}>✕</button> 
+                            onClick={fecharModal}>✕</button> 
                     </div>
             </div>        
             )

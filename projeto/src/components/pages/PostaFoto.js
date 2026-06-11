@@ -23,20 +23,34 @@ function PostaFoto(){
             }
         },[])  
         function postarFoto(e){
-            e.preventDefault()
+            e.preventDefault();
             if(!link){
-                alert("Adicione fotos para continuar")
-                 
-            } else{
+                alert("Adicione fotos para continuar");
+            } else {
                 const minhasFotos = JSON.parse(localStorage.getItem("listaFotos")) || []
-        
-                minhasFotos.unshift(link) //Método que adiciona no inicio e permite que as fotos sejam adicionadas a esquerda e no topo
-                localStorage.setItem("listaFotos",JSON.stringify(minhasFotos))
-                window.alert("Foto adicionada ao seu perfil");
-                setLink("") // Esvazia o link para que a imagem suma 
                 
+                // Agora vamos salvar no nosso Local Storage os objetos fotos de dog
+                const novoDog = {
+                    id: Date.now(), 
+                    title: `Dog do ${nomeUsuario || 'Usuário'}`, 
+                    nome: nome || "Sem nome",
+                    src: link,
+                    coments: []
+                };
+
+                minhasFotos.unshift(novoDog)
+                localStorage.setItem("listaFotos", JSON.stringify(minhasFotos));
+                
+                window.alert("Foto adicionada ao seu perfil");
+                
+                // Limpa os campos após postar
+                setLink(""); 
+                setNome("");
+                setPeso("");
+                setIdade("");
             }
         }
+        
     return (
         <div>
             <Header nomeUsuario={nomeUsuario} paraOndeIr="/Account"/>
@@ -59,15 +73,13 @@ function PostaFoto(){
                         <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md mb-2" 
                         type="number" 
                         onChange={(e) => setIdade(e.target.value)}></input>
-                        <input type="file" onChange={(e) => {
-                            const arquivo = e.target.files[0]
-                            if (arquivo){
-                                const urlDaImagem = URL.createObjectURL(arquivo);
-                                setLink(urlDaImagem);
-                                localStorage.setItem("fotoAtual",link) 
-                            } 
-                        }}></input>
-                        <button className="bg-yellow-300 font-bold 
+                        <input type="file" onChange={(e) => {const arquivo = e.target.files[0]
+                        if (arquivo){
+                            const urlDaImagem = URL.createObjectURL(arquivo);
+                            setLink(urlDaImagem);
+                            localStorage.setItem("fotoAtual",link)
+                        }}}></input> 
+                    <button className="bg-yellow-300 font-bold 
                         text-yellow-700 hover:text-black border-2 
                         border-yellow-500 hover:border-black w-24 mt-4 p-3 rounded-md text-center mb-4"
                         onClick={postarFoto}>Postar</button> 

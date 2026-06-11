@@ -14,23 +14,18 @@ import Header from "../Header"
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
     const [minhasFotos,setMinhasFotos]=useState([])
-    useEffect(()=>{
-        const nomeTela = localStorage.getItem("nome")
-        if(nomeTela){
-            setNomeUsuario(nomeTela) 
-        }
-    },[]) 
     useEffect(() => {
+        const nomeTela = localStorage.getItem("nome");
+        if(nomeTela){
+            setNomeUsuario(nomeTela);
+        }
+    }, []); 
+
+    useEffect(() => {
+        
         const fotosDoUsuarioRaw = JSON.parse(localStorage.getItem("listaFotos")) || [];
-        const fotosDoUsuarioFormatadas = fotosDoUsuarioRaw.map((url, index) => ({
-          id: `user-${index}`,
-          title: `Minha Foto ${index + 1}`,
-          coments: [],
-          nome:"Teste",
-          src: url
-        }));
-        setMinhasFotos(fotosDoUsuarioFormatadas); 
-      }, []);
+        setMinhasFotos(fotosDoUsuarioRaw); 
+    }, []);
     return(
         <div>
             <Header nomeUsuario={nomeUsuario}/>
@@ -50,7 +45,9 @@ function Account(){
                     </li>
                 </ul>
             </section>   
+            <div className="mt-8">
             <GridFotos fotos={minhasFotos}/>
+            </div>
 
             </div> 
     )
