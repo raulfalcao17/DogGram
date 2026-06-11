@@ -25,9 +25,11 @@ function Account(){
         const fotosDoUsuarioFormatadas = fotosDoUsuarioRaw.map((url, index) => ({
           id: `user-${index}`,
           title: `Minha Foto ${index + 1}`,
+          coments: [],
+          nome:"Teste",
           src: url
         }));
-        setMinhasFotos(fotosDoUsuarioFormatadas); // usamos 'rest' para facilitar a passagem dos parâmetros
+        setMinhasFotos(fotosDoUsuarioFormatadas); 
       }, []);
     return(
         <div>

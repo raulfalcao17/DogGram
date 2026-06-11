@@ -50,7 +50,7 @@ function PostaFoto(){
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="text" 
-                        nChange={(e) => setNome(e.target.value)}></input>
+                        onChange={(e) => setNome(e.target.value)}></input>
                         <label>Peso</label>
                         <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="number" 
