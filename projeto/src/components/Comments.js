@@ -30,10 +30,14 @@ function Comments({ foto, onAdicionarComentario }){
             <br></br>
             <ul className="flex flex-col mt-8 pr-8">
                 {(comentarios.length!==0) && (comentarios.map((comentario, indice)=>{
+                    const autorDoComentario = comentario.autor || periontime[(tamanho + indice) % tamanho]
+                    const textoDoComentario = comentario.texto || comentario
                     return(
                         <li key={indice}>
-                            <p className="text-start"><b>{periontime[(tamanho + indice) % tamanho]}: </b>
-                            {comentarios[(quant_comentarios + indice) % quant_comentarios]}</p>
+                            <p className="text-start">
+                                <b>{autorDoComentario}:</b>
+                                {textoDoComentario}
+                            </p>
                         </li>
                     )
                 })
@@ -57,6 +61,7 @@ function Comments({ foto, onAdicionarComentario }){
             <form onSubmit={adicionarComentario} className="fixed bottom-10 bg-gray-200">
                 <input type='text' 
                 placeholder="insira aqui eu comentário" 
+                value={novoComent}
                 onChange={(e)=>setNovoComent(e.target.value)}>
                 </input>
                 <button className="font-bold text-md" onClick={adicionarComentario}>OK!</button>

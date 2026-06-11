@@ -64,14 +64,17 @@ function PostaFoto(){
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="text" 
+                        value={nome}
                         onChange={(e) => setNome(e.target.value)}></input>
                         <label>Peso</label>
                         <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
-                        type="number" 
+                        type="number"
+                        value={peso}
                         onChange={(e) => setPeso(e.target.value)}></input>
                         <label>Idade</label>
                         <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md mb-2" 
                         type="number" 
+                        value={idade}
                         onChange={(e) => setIdade(e.target.value)}></input>
                         <input type="file" onChange={(e) => {const arquivo = e.target.files[0]
                         if (arquivo){

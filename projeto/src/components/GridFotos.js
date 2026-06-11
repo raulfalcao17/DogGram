@@ -5,25 +5,43 @@ function GridFotos({fotos}){
     //Com a mudança na forma como as fotos que o usuario coloca são adicionadas,
     // alteramos a forma como visualizamos as fotos adicionadas
     const [fotoSelecionada, setFotoSelecionada] = useState(null);
+    const [listaFotos, setListaFotos] = useState([]);
     function abrirFoto(foto) {
         setFotoSelecionada(foto);
     }
     function fecharModal() {
         setFotoSelecionada(null);
     }
+    useEffect(() => {
+        setListaFotos(fotos);
+    }, [])
     function adicionarComentario(idFoto, novoComentario) {
-        const listaCompleta = JSON.parse(localStorage.getItem("listaFotos")) || [];
-        const listaAtualizada = listaCompleta.map(foto => {
-            if (foto.id === idFoto) {
-                return {
-                    ...foto,
-                    coments: [...(foto.coments || []), novoComentario] // Mantém os antigos e adiciona o novo
-                };
-            }
-            return foto;
-        });
-        localStorage.setItem("listaFotos", JSON.stringify(listaAtualizada));
-    }
+    const usuarioLogado = localStorage.getItem("nome")
+    // Para diferenciar comentários "nativos" do que são adicionados pelo usuário,é
+    // conveniente estrutura um comentário como um objeto com autor e texto 
+    const estruturaDoComentario = {
+        autor: usuarioLogado,
+        texto: novoComentario
+    };
+    const listaCompleta = JSON.parse(localStorage.getItem("listaFotos")) || [];
+    // injeta o objeto do comentário na foto certa
+    const listaAtualizada = listaCompleta.map(foto => {
+        if (foto.id === idFoto) {
+            return {
+                ...foto,
+                coments: [...(foto.coments || []), estruturaDoComentario] 
+            };
+        }
+        return foto;
+    });
+    localStorage.setItem("listaFotos", JSON.stringify(listaAtualizada));
+    
+    // Atualiza o estado da foto aberta para renderizar na hora
+    setFotoSelecionada(prev => ({
+        ...prev,
+        coments: [...(prev.coments || []), estruturaDoComentario]
+    }));
+}
     return(
              <div>
             {/* 1. GRID DE FOTOS */}
