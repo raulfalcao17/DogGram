@@ -46,12 +46,12 @@ function GridFotos({fotos}){
             { fotoClicadaIndex !==null &&(
                 <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" 
                 onClick={() => verFoto(fotoClicadaIndex, "")}>
-                    <div className="mx-auto flex flex-row relative w-3/4 h-[90vh] rounded-lg"
+                    <div className=" flex flex-row relative w-3/4 h-[90vh] rounded-lg"
                         onClick={(e) => e.stopPropagation()}>
                     <img 
                         src={fotoAtual} 
                         alt="Dog expandido" 
-                        className="w-1/2 h-auto h-[85vh] rounded-md"/>
+                        className="w-4/6 h-auto h-[85vh] rounded-md"/>
                     <Comments foto={fotos[fotoClicadaIndex]}/>
                     
                     <button className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold"

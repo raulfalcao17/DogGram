@@ -39,21 +39,21 @@ export const fotosDogs = [
   {
     id: 7,
     title: 'Olhar de Culpado',
-    coments: [],
-    nome: "Raimundo Nonato",
+    coments: [" "],
+    nome: "Ray",
     src: 'https://images.unsplash.com/photo-1507146426996-ef05306b995a?w=500&auto=format&fit=crop&q=60',
   },
   {
     id: 8,
     title: 'Buldogue Preguiça',
-    coments:[],
-    nome: "Gustavo Prato",
+    coments:[" "],
+    nome: "Gus",
     src: 'https://images.unsplash.com/photo-1514984879728-be0aff75a6e8?w=500&auto=format&fit=crop&q=60',
   },
   {
     id: 9,
     title: 'Fofura Extrema',
-    coments:[], 
+    coments:[" "], 
     nome: "Conpecão",
     src: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?w=500&auto=format&fit=crop&q=60',
   },
@@ -61,7 +61,7 @@ export const fotosDogs = [
     id: 11,
     title: 'Companheiro de Viagem',
     coments: ["Hahahahaha amo","Esse ai cagou minha casa inteira"],
-    nome: "Gerson Canhotinha",
+    nome: "Gerson",
     src: 'https://images.unsplash.com/photo-1544568100-847a948585b9?w=500&auto=format&fit=crop&q=60'
   }
 ];

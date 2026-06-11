@@ -1,4 +1,4 @@
-import TituloNome from "./TituloNome"
+import TituloPagina from "./TituloPagina"
 function Comments({foto}){
     const periontime = ["Vini Capelli","Hori","Gui Hodgson","Calado","Gustavo","Raul"]
     const tamanho = periontime.length
@@ -6,15 +6,17 @@ function Comments({foto}){
     const quant_comentarios = comentarios.length
     const nome = foto.nome
     return(
-        <div className="bg-white">
-            <div className="mb-8">
-            <TituloNome titulo={nome}/>
+        <div className="bg-white w-full">
+            <section className="flex flex-col items-start ml-4">
+            <div className="mb-8 mt-4">
+            <TituloPagina titulo={nome}/>
             </div>
-            <ul className="flex flex-col mt-4 ml-4">
+            <br></br>
+            <ul className="flex flex-col mt-8 pr-8">
                 {comentarios.length!==0 && (comentarios.map((comentario, indice)=>{
                     return(
                         <li key={indice}>
-                            <p><b>{periontime[(tamanho + indice) % tamanho]}: </b>
+                            <p className="text-start"><b>{periontime[(tamanho + indice) % tamanho]}: </b>
                             {comentarios[(quant_comentarios + indice) % quant_comentarios]}</p>
                         </li>
                     )
@@ -25,6 +27,7 @@ function Comments({foto}){
                 }
 
             </ul>
+        </section>
         </div>
     )
 
