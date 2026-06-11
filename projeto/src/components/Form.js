@@ -1,5 +1,6 @@
 import { useState} from 'react'
 import { Link } from "react-router-dom" 
+import TituloPagina from './TituloPagina'
 function Form({tituloForm,botaoForm}) {
 
   const [name,setName] = useState()
@@ -20,8 +21,8 @@ function Form({tituloForm,botaoForm}) {
 }
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-5xl tracking-wider font-titulo font-extrabold text-black">{tituloForm}</h1>
-        <form onSubmit={cadastrarUsuario} className="flex flex-col">
+      <TituloPagina titulo = {tituloForm}/>
+        <form onSubmit={cadastrarUsuario} className="flex flex-col mt-8">
             <label>Usuario</label>
             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
             type="text" 

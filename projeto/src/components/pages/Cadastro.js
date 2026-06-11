@@ -1,6 +1,7 @@
 import Form from '../Form';
 import Footer from '../Footer'
 import Logo from '../Logo'
+import TituloPagina from "../TituloPagina"
 function Cadastro(){
     return (
         <div>

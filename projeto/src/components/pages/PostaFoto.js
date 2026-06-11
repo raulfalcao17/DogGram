@@ -6,6 +6,9 @@ import fotoSeta from '../seta.png'
 import { useState, useEffect } from 'react';
 import Account from './Account'
 import { Link } from 'react-router-dom'
+import TituloPagina from "../TituloPagina"
+import Header from "../Header"
+import Footer from "../Footer"
 
 function PostaFoto(){
         const [nome,setNome] = useState()
@@ -36,18 +39,14 @@ function PostaFoto(){
         }
     return (
         <div>
-            <header className='my-4 flex justify-around'>
-            <Logo />
-            <div className="flex flex-row items-center gap-2">
-                <p >{nomeUsuario}</p>
-                <Icone fotoIcone={fotoDoUsuario} paraOndeIr="/Account" alt="perfil"/>
-            </div>
-            </header>
+            <Header nomeUsuario={nomeUsuario} paraOndeIr="/Account"/>
             <div className="border-2 border-gray-200 h-0.5"></div> 
-                <section className="flex flex-row mt-4 h-auto">
+                <section className="flex flex-row mt-4 mb-32 h-auto">
                     <div className="flex flex-col w-1/2 flex items-center">
-                        <h1 className="font-titulo text-5xl font-bold mb-16">Poste Sua Foto</h1>
                         <form onSubmit={postarFoto} className="block flex flex-col gap-2">
+                            <div className="mb-12">
+                            <TituloPagina titulo="Poste sua Foto"/>
+                            </div>
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 
                         type="text" 
@@ -91,6 +90,7 @@ function PostaFoto(){
                 
                     </div>
                 </section> 
+                <Footer/>
     
         </div>
     )

@@ -3,7 +3,9 @@ import Icone from '../Icone';
 import fotoDoUsuario from '../do-utilizador.png';
 import Logo from '../Logo';
 import Login from './Login';
+import Footer from '../Footer'
 import { useState, useEffect } from 'react';
+import TituloPagina from "../TituloPagina"
 function Inicio(){
     const [nomeTelaFeed,setNomeTelaFeed]=useState()
     useEffect(()=>{

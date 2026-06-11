@@ -20,7 +20,7 @@ function GridFotos({fotos}){
             {/* A ideia é: cada vez que uma foto for selecionada,ela será renderizada no grid */}
             <div className="flex flex-row flex-wrap gap-2 w-1/2 mx-auto my-4">
             {(!fotos || fotos.length === 0) ? (
-            <p className="mx-auto text-center text-gray-500 w-full">
+            <p className="mx-auto mt-8 text-center text-gray-500 w-full">
              Nenhuma foto postada ainda. Seja o primeiro! 
                 </p>
                 ) : (
@@ -31,7 +31,8 @@ function GridFotos({fotos}){
                             key={index}
                             src={foto.src} 
                             alt={foto.title} 
-                            className="h-48 w-52 rounded-md object-cover cursor-pointer hover:opacity-90 transition-all" 
+                            className="h-48 w-52 rounded-md object-cover cursor-pointer 
+                            hover:opacity-90" 
                             // Passamos o index e a url para a função de clique
                             onClick={() => verFoto(index, foto.src)}
                              />
@@ -55,7 +56,7 @@ function GridFotos({fotos}){
                     </div>
             </div>        
             )
-            }
+            } 
         </div>
     )
     

@@ -9,11 +9,11 @@ function Login({name,password}){
             <Logo tamanhoLogo="pequeno"/>
             </div>
             <div className="border-2 border-gray-200 h-0.5"></div>
-            <div className="flex flex-row items-start">
-                <img src="https://www.patasdacasa.com.br/sites/default/files/styles/gallery_crop/public/images-carrossel/17194-foto-engracada-de-cachorro-e-garantida-c-orig-2.webp?itok=qs4aCM9z" 
+            <div className="flex flex-row">
+                <img src= 'https://images.unsplash.com/photo-1544568100-847a948585b9?w=500&auto=format&fit=crop&q=60'
                 alt="Cachorro resenha"
-                className="w-1/2 h-full"></img>
-                <div className="flex flex-col pl-8 pt-16">
+                className="w-1/2 object-cover"></img>
+                <div className="flex flex-col pl-8 pt-16 flex ">
                     <Form tituloForm="Login" botaoForm="Entrar"/>
                     <h2 className="font-titulo text-2xl font-bold mt-12">Cadastre-se</h2>
                     <div className="border-2 border-gray-200 h-0.5 w-8"></div>

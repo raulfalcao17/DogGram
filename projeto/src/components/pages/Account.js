@@ -9,6 +9,8 @@ import PostaFoto from './PostaFoto'
 import GridFotos from '../GridFotos'
 import Login from "./Inicio"
 import fotoFeed from "../feed.png"
+import TituloPagina from "../TituloPagina"
+import Header from "../Header"
 function Account(){
     const [nomeUsuario,setNomeUsuario]=useState("")
     const [minhasFotos,setMinhasFotos]=useState([])
@@ -29,16 +31,10 @@ function Account(){
       }, []);
     return(
         <div>
-            <header className='my-4 flex justify-around '>
-            <Logo />
-            <div className="flex flex-row items-center gap-2">
-                <p className="text-black">{nomeUsuario}</p>
-                <Icone fotoIcone={fotoDoUsuario} alt="perfil"/>
-            </div>
-            </header>
+            <Header nomeUsuario={nomeUsuario}/>
             <div className="border-2 border-gray-200 h-0.5"></div> 
             <section className="flex flex-row justify-around mt-4 h-auto ">
-                <h1 className="font-titulo text-4xl font-bold">Minha Conta</h1>
+                <TituloPagina titulo = "Minha Conta"/>
                 <ul className="flex flex-row gap-4">
                     <li>
                         <Icone fotoIcone={fotoAdd} paraOndeIr="/PostaFoto"/>

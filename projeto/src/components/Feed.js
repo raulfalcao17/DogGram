@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {fotosDogs} from './fotosDogs'
 import GridFotos from './GridFotos'
+import Footer from './Footer'
+import TituloPagina from './TituloPagina'
 
 function Feed() {
     // Para facilitar minha vida, decidi importar o GridFotos. No entanto, o GridFotos
@@ -18,10 +20,11 @@ function Feed() {
     setTodasFotos([...fotosDoUsuarioFormatadas, ...fotosDogs]); // usamos 'rest' para facilitar a passagem dos parâmetros
   }, []);
  return (
-    <div className="flex flex-col h-screen py-4">
-      <h1 className="text-4xl font-bold text-center text-gray-800 my-8 font-titulo"> Seu Feed</h1>
+    <>
+      <div className="mt-8">
       <GridFotos fotos={todasFotos} />
-    </div>
+      </div>
+    </>
   );
 }
 export default Feed;
