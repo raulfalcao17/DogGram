@@ -27,7 +27,8 @@ function Comments({ foto, onAdicionarComentario }){
     }
     return(
         <div className="flex-1 max-w-md bg-white flex flex-col p-6 h-full justify-between">
-           {/* flex-1 + max-w-md permite que a dimensão da seção de comentários se altera dinamicamente */}
+           {/* flex-1 faz o elemento ocupar o espaço restante. No entanto, isso pode fazer a div ficar muito grande.
+           Assim, para controlar o tamanho máximo dela, usamos max-w-md */}
             <div className="mb-2 mt-4">
             <TituloPagina titulo={nome} isNome={true}/>
             </div>
