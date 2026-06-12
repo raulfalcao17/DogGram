@@ -77,7 +77,7 @@ function GridFotos({fotos}){
                     <img 
                         src={fotoSelecionada.src} 
                         alt={fotoSelecionada.title} 
-                        className="w-4/6 h-auto h-[85vh] rounded-md"/>
+                        className="w-4/6 object-cover h-auto h-[85vh] rounded-md"/>
                     <Comments foto={fotoSelecionada} 
                     onAdicionarComentario={adicionarComentario}/>
                     

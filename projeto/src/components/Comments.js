@@ -18,17 +18,22 @@ function Comments({ foto, onAdicionarComentario }){
         },[]) 
         function adicionarComentario(e){
         e.preventDefault()
+        if(!novoComent){
+            window.alert("Comente algo para enviar")
+            return 
+        }
         onAdicionarComentario(foto.id, novoComent.trim())
         setNovoComent("")
     }
     return(
-        <div className="bg-white w-full">
-            <section className="flex flex-col items-start ml-4">
-            <div className="mb-8 mt-4">
-            <TituloPagina titulo={nome}/>
+        <div className="flex-1 max-w-md bg-white flex flex-col p-6 h-full justify-between">
+           {/* flex-1 + max-w-md permite que a dimensão da seção de comentários se altera dinamicamente */}
+            <div className="mb-2 mt-4">
+            <TituloPagina titulo={nome} isNome={true}/>
             </div>
-            <br></br>
-            <ul className="flex flex-col mt-8 pr-8">
+            <div className="flex-1 overflow-y-auto pr-4 my-4 flex flex-col gap-2">
+                {/* overflow-y-auto para ativar o scroll a medida que adicionamos comentarios */}
+            <ul className="flex flex-col gap-2">
                 {(comentarios.length!==0) && (comentarios.map((comentario, indice)=>{
                     const autorDoComentario = comentario.autor || periontime[(tamanho + indice) % tamanho]
                     const textoDoComentario = comentario.texto || comentario
@@ -43,7 +48,7 @@ function Comments({ foto, onAdicionarComentario }){
                 })
                 )}
         </ul>
-            <ul>
+            <ul className="flex flex-col gap-2 mt-2">
         {(meusComentarios.length!==0)&& (meusComentarios.map((comentario,indice)=>{
             return(
                 <li key={indice}>
@@ -53,23 +58,21 @@ function Comments({ foto, onAdicionarComentario }){
 
             )
         }))}
-             
-                
-            </ul>
+        </ul>
+        </div> 
         { (nomeUsuario && nomeUsuario!==0) && (
             <>
-            <form onSubmit={adicionarComentario} className="fixed bottom-10 bg-gray-200">
+            <form onSubmit={adicionarComentario} className="flex items-center gap-2 pt-4 border-t mt-auto">
                 <input type='text' 
                 placeholder="insira aqui eu comentário" 
                 value={novoComent}
                 onChange={(e)=>setNovoComent(e.target.value)}>
                 </input>
-                <button className="font-bold text-md" onClick={adicionarComentario}>OK!</button>
+                <button className="font-bold text-md" type="submit" >OK!</button>
             </form>
             </>
         )
         }
-        </section>
         </div>
     )
 

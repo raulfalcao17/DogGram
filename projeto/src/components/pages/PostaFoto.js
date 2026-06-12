@@ -59,7 +59,7 @@ function PostaFoto(){
                     <div className="flex flex-col w-1/2 flex items-center">
                         <form onSubmit={postarFoto} className="block flex flex-col gap-2">
                             <div className="mb-12">
-                            <TituloPagina titulo="Poste sua Foto"/>
+                            <TituloPagina titulo="Poste sua Foto" isNome={false}/>
                             </div>
                             <label>Nome</label>
                             <input className="bg-gray-200 border-2 border-black hover:border-yellow-300 w-full p-3 rounded-md" 

@@ -31,7 +31,7 @@ function Account(){
             <Header nomeUsuario={nomeUsuario}/>
             <div className="border-2 border-gray-200 h-0.5"></div> 
             <section className="flex flex-row justify-around mt-4 h-auto ">
-                <TituloPagina titulo = "Minha Conta"/>
+                <TituloPagina titulo = "Minha Conta" isNome = {false}/>
                 <ul className="flex flex-row gap-4">
                     <li>
                         <Icone fotoIcone={fotoAdd} paraOndeIr="/PostaFoto"/>
